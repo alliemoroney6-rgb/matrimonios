@@ -234,6 +234,37 @@
   }
   textarea:focus { outline: 2px solid #23406B; }
 
+  /* — Info y confirmar asistencia — */
+  .campo {
+    width: 100%;
+    border: 1px solid #D8D1C0;
+    border-radius: 10px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 16px;
+    background: #FFFDF8;
+    margin-bottom: 14px;
+  }
+  .campo:focus { outline: 2px solid #23406B; }
+  .campo-etiqueta { display: block; font-weight: 600; font-size: 14.5px; color: #16294A; margin-bottom: 5px; }
+  .campos-num { display: flex; gap: 12px; }
+  .campos-num > div { flex: 1; }
+  .sino { display: flex; gap: 10px; margin-bottom: 14px; }
+  .sino button {
+    flex: 1;
+    padding: 12px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #D8D1C0;
+    background: #FFFDF8;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 600;
+    color: #5B6472;
+    cursor: pointer;
+  }
+  .sino button.elegido { background: #23406B; border-color: #23406B; color: #FAF7F0; }
+  .boton:disabled { opacity: 0.6; cursor: default; }
+
   .frase {
     display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
     background: #F6F2E7;
@@ -359,6 +390,7 @@
     <div id="vista-lista">
       <h2>Reuniones</h2>
       <p class="subtitulo">Nos reunimos el sábado y rezamos con el Evangelio de la Misa del domingo.</p>
+      <button class="boton-suave" id="btn-rsvp-lista" style="margin:-4px 0 18px;">✓ Confirmar asistencia</button>
       <div id="lista-reuniones"></div>
     </div>
 
@@ -369,6 +401,7 @@
       <p id="det-credito" class="detalle-credito oculto"></p>
       <h2 id="det-titulo"></h2>
       <p class="subtitulo" id="det-sub"></p>
+      <button class="boton-suave" id="btn-rsvp-detalle" style="margin-bottom:18px;">✓ Confirmar asistencia</button>
 
       <div class="cargando oculto" id="ev-cargando">
         <div class="girar"></div> Cargando el Evangelio…
@@ -470,6 +503,77 @@
     <div id="lista-oraciones"></div>
   </section>
 
+  <!-- ————— INFO ————— -->
+  <section id="sec-info" class="oculto">
+    <h2>Sobre el grupo</h2>
+    <p class="subtitulo">Matrimonios · Parroquia de Nuestra Señora de Fátima</p>
+
+    <div class="tarjeta">
+      <p style="margin-bottom:12px;">Somos un grupo de matrimonios que se reúne <strong>una vez al mes</strong> para crecer en comunidad, rezar juntos, y leer el Evangelio.</p>
+      <p style="margin-bottom:12px;">Muchos padres vamos a Misa cada domingo, pero pendientes de los niños apenas podemos vivirla con calma. Por eso, en cada encuentro repasamos juntos el <strong>Evangelio del domingo</strong>, para llegar a Misa con el corazón preparado.</p>
+      <p style="margin-bottom:12px;">Además aprendemos un método sencillo de leer la Escritura — la <strong>Lectio Divina</strong> — que después podéis practicar en casa, solos o en familia.</p>
+      <p>Existen otros grupos de matrimonios estupendos, pero a veces encontrar canguro o acudir a una reunión de noche se hace difícil. Aquí no hace falta: <strong>venid con vuestros hijos</strong>. Este grupo acoge a familias con y sin niños.</p>
+    </div>
+
+    <div class="tarjeta">
+      <h3 style="margin-bottom:10px;">Qué esperar</h3>
+      <p class="idea">✦ Encuentro mensual en un ambiente familiar y sin prisas</p>
+      <p class="idea">✦ Los niños son bienvenidos — no hace falta canguro</p>
+      <p class="idea">✦ Oración, Evangelio del domingo y Lectio Divina</p>
+      <p class="idea">✦ Estilo pícnic: cada familia trae una merienda para compartir</p>
+    </div>
+
+    <div class="tarjeta" id="rsvp-tarjeta">
+      <h3 style="margin-bottom:2px;">Confirmar asistencia</h3>
+      <p class="nota" style="margin:0 0 16px;" id="rsvp-reunion"></p>
+
+      <label class="campo-etiqueta" for="rsvp-familia">Vuestro nombre o familia</label>
+      <input class="campo" id="rsvp-familia" type="text" placeholder="Familia García" />
+
+      <span class="campo-etiqueta">¿Podréis venir?</span>
+      <div class="sino">
+        <button type="button" id="rsvp-si">Sí, allí estaremos</button>
+        <button type="button" id="rsvp-no">Esta vez no</button>
+      </div>
+
+      <div id="rsvp-detalles" class="oculto">
+        <span class="campo-etiqueta">¿Cuántos sois?</span>
+        <div class="campos-num">
+          <div>
+            <label class="campo-etiqueta" for="rsvp-adultos">Adultos</label>
+            <input class="campo" id="rsvp-adultos" type="number" min="1" max="20" value="2" />
+          </div>
+          <div>
+            <label class="campo-etiqueta" for="rsvp-ninos">Niños</label>
+            <input class="campo" id="rsvp-ninos" type="number" min="0" max="20" value="0" />
+          </div>
+        </div>
+        <label class="campo-etiqueta" for="rsvp-merienda">Vamos a traer…</label>
+        <input class="campo" id="rsvp-merienda" type="text" placeholder="Tortilla, empanada, bebidas…" />
+      </div>
+
+      <label class="campo-etiqueta" for="rsvp-telefono">Teléfono</label>
+      <input class="campo" id="rsvp-telefono" type="tel" placeholder="612 345 678" />
+
+      <label class="campo-etiqueta" for="rsvp-mensaje">Mensaje (opcional)</label>
+      <textarea id="rsvp-mensaje" style="min-height:70px;" placeholder="Cualquier cosa que queráis contarnos"></textarea>
+
+      <button class="boton" id="rsvp-enviar">✉ Enviar respuesta</button>
+      <div class="error oculto" id="rsvp-error" style="margin-top:14px;"></div>
+      <p class="nota" style="margin-top:12px;">Vuestra respuesta llega directamente a los coordinadores del grupo.</p>
+    </div>
+
+    <div class="tarjeta">
+      <h3 style="margin-bottom:6px;">¿Tenéis dudas?</h3>
+      <p style="margin-bottom:14px;">Para cualquier pregunta sobre el grupo o las reuniones, escribid a <strong>Allie Moroney</strong> por WhatsApp.</p>
+      <a class="boton" href="https://wa.me/34615336677" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Escribir por WhatsApp
+      </a>
+      <p class="nota" style="margin-top:12px;">+34 615 33 66 77</p>
+    </div>
+  </section>
+
 </main>
 
 <div class="aviso oculto" id="aviso" role="status"></div>
@@ -494,6 +598,10 @@
   <button class="tab" data-sec="oraciones">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V8"/><path d="m5 12 7-4 7 4"/><path d="M5 22V12"/><path d="M19 22V12"/><path d="M12 8V2"/><path d="M9 5h6"/></svg>
     Oraciones<span class="punto"></span>
+  </button>
+  <button class="tab" data-sec="info">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    Info<span class="punto"></span>
   </button>
 </nav>
 
@@ -688,7 +796,7 @@ document.querySelectorAll(".tab").forEach((tab) => {
     });
     tab.classList.add("activa");
     tab.setAttribute("aria-current", "page");
-    ["reuniones", "lectio", "reflexion", "reto", "oraciones"].forEach((s) => {
+    ["reuniones", "lectio", "reflexion", "reto", "oraciones", "info"].forEach((s) => {
       $("sec-" + s).classList.toggle("oculto", s !== tab.dataset.sec);
     });
     window.scrollTo({ top: 0 });
@@ -987,12 +1095,110 @@ $("lista-oraciones").innerHTML = ORACIONES.map((o) =>
   "<div class='tarjeta oracion'><h3>" + escapar(o.titulo) + "</h3><p>" + escapar(o.texto).replace(/\n/g, "<br/>") + "</p></div>"
 ).join("");
 
+/* ═════════ Info · Confirmar asistencia ═════════
+   Las respuestas se envían por email mediante FormSubmit (formsubmit.co).
+   El primer envío manda un correo de activación a RSVP_EMAIL: hay que
+   pulsar "Activate" una sola vez y a partir de ahí llegan todas. */
+
+const RSVP_EMAIL = "alliemoroney6@gmail.com";
+let rsvpReunion = null;
+let rsvpAsiste = null;
+
+function proximaReunion() {
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  return REUNIONES.find((r) => aFecha(r.reunion) >= hoy) || REUNIONES[REUNIONES.length - 1] || null;
+}
+
+function pintarRSVP() {
+  const r = rsvpReunion || proximaReunion();
+  if (!r) { $("rsvp-reunion").textContent = ""; return; }
+  const f = fechaLarga(aFecha(r.reunion));
+  $("rsvp-reunion").textContent = "Próxima reunión: " + f + " · " + r.tema;
+}
+
+function irARSVP(r) {
+  rsvpReunion = r || proximaReunion();
+  pintarRSVP();
+  document.querySelector('.tab[data-sec="info"]').click();
+  setTimeout(() => $("rsvp-tarjeta").scrollIntoView({ behavior: "smooth", block: "start" }), 80);
+}
+
+$("btn-rsvp-lista").addEventListener("click", () => irARSVP(null));
+$("btn-rsvp-detalle").addEventListener("click", () => irARSVP(reunionActual));
+
+function elegirAsistencia(si) {
+  rsvpAsiste = si;
+  $("rsvp-si").classList.toggle("elegido", si === true);
+  $("rsvp-no").classList.toggle("elegido", si === false);
+  $("rsvp-detalles").classList.toggle("oculto", si !== true);
+}
+$("rsvp-si").addEventListener("click", () => elegirAsistencia(true));
+$("rsvp-no").addEventListener("click", () => elegirAsistencia(false));
+
+$("rsvp-familia").value = leer("rsvp-familia", "");
+$("rsvp-telefono").value = leer("rsvp-telefono", "");
+
+$("rsvp-enviar").addEventListener("click", async () => {
+  const familia = $("rsvp-familia").value.trim();
+  const telefono = $("rsvp-telefono").value.trim();
+  const err = $("rsvp-error");
+  err.classList.add("oculto");
+
+  if (!familia) { avisar("Escribid vuestro nombre o familia"); $("rsvp-familia").focus(); return; }
+  if (rsvpAsiste === null) { avisar("Indicad si podréis venir"); return; }
+  if (!telefono) { avisar("Escribid vuestro teléfono"); $("rsvp-telefono").focus(); return; }
+
+  const r = rsvpReunion || proximaReunion();
+  const fecha = r ? fechaLarga(aFecha(r.reunion)) : "próxima reunión";
+
+  const datos = {
+    _subject: "Asistencia · " + familia + " · " + (rsvpAsiste ? "SÍ" : "NO") + " · " + fecha,
+    _template: "table",
+    _captcha: "false",
+    "Reunión": fecha + (r ? " — " + r.tema : ""),
+    "Familia": familia,
+    "Asisten": rsvpAsiste ? "Sí" : "No"
+  };
+  if (rsvpAsiste) {
+    datos["Adultos"] = $("rsvp-adultos").value || "—";
+    datos["Niños"] = $("rsvp-ninos").value || "0";
+    datos["Vamos a traer"] = $("rsvp-merienda").value.trim() || "—";
+  }
+  datos["Teléfono"] = telefono;
+  const mensaje = $("rsvp-mensaje").value.trim();
+  if (mensaje) datos["Mensaje"] = mensaje;
+
+  const btn = $("rsvp-enviar");
+  btn.disabled = true;
+  btn.textContent = "Enviando…";
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/" + RSVP_EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(datos)
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    guardar("rsvp-familia", familia);
+    guardar("rsvp-telefono", telefono);
+    avisar("¡Gracias! Respuesta enviada 🙏");
+    $("rsvp-mensaje").value = "";
+  } catch (e) {
+    console.error(e);
+    err.textContent = "No se ha podido enviar la respuesta. Comprobad la conexión e intentadlo de nuevo en unos minutos.";
+    err.classList.remove("oculto");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "✉ Enviar respuesta";
+  }
+});
+
 /* ═════════ Arranque ═════════ */
 
 pintarLista();
 pintarFrases();
 pintarReflexiones();
 pintarReto();
+pintarRSVP();
 </script>
 </body>
 </html>
